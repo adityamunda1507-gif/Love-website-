@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aditya ❤️ Urmila</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffd1dc,#fff);overflow:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none}
+.heart{position:absolute;color:#ff4d88;animation:float 8s linear infinite;font-size:22px}
+@keyframes float{from{transform:translateY(100vh)}to{transform:translateY(-120px)}}
+.card{max-width:700px;margin:40px auto;background:#fff;border-radius:20px;padding:25px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+h1{text-align:center;color:#e91e63}
+button{padding:10px 18px;border:none;border-radius:10px;background:#e91e63;color:#fff;cursor:pointer;margin:5px}
+#story{display:none}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<div id="envelope" class="card" style="text-align:center">
+<h1>💌 A Letter For Urmila</h1>
+<p>Click below to open your special love story.</p>
+<button onclick="openStory()">Open Letter ❤️</button>
+</div>
+
+<div id="story" class="card">
+<h1 id="title"></h1>
+<h3 id="subtitle"></h3>
+<p id="content"></p>
+<div style="text-align:center">
+<button onclick="prev()">⬅ Previous</button>
+<button onclick="next()">Next ➡</button>
+</div>
+</div>
+
+<script>
+const pages=[
+["To My Dearest Urmila 💖","Introduction","Welcome to your special animated love storybook. Every moment with you is magical."],
+["22nd November 📱","First Message","The day I sent you my first message changed my life forever."],
+["67 Long Days ⏳","Waiting","Every day of waiting was worth it because it led me to you."],
+["First Meeting 🌸","Pink Saree","You looked beautiful in your pink saree and tiny bindi."],
+["Thank You 💍","Gratitude","Thank you for making my life happier every single day."],
+["Why I Love You ❤️","Reasons","Your smile, kindness, and heart make you my everything."],
+["Forever Together 🎉","Finale","Aditya ❤️ Urmila Forever & Always. I love you endlessly."]
+];
+let i=0;
+function show(){title.innerText=pages[i][0];subtitle.innerText=pages[i][1];content.innerText=pages[i][2];}
+function openStory(){envelope.style.display='none';story.style.display='block';show();}
+function next(){if(i<pages.length-1){i++;show();}}
+function prev(){if(i>0){i--;show();}}
+for(let n=0;n<25;n++){
+ let h=document.createElement('div');
+ h.className='heart';h.innerHTML='❤';
+ h.style.left=Math.random()*100+'%';
+ h.style.animationDuration=(5+Math.random()*5)+'s';
+ h.style.animationDelay=(-Math.random()*8)+'s';
+ document.getElementById('hearts').appendChild(h);
+}
+</script>
+</body>
+</html>
